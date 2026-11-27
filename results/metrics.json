@@ -1,0 +1,113 @@
+{
+  "dataset": {
+    "transactions_after_dedup": 283726,
+    "frauds": 473,
+    "fraud_rate": 0.001667101358352777,
+    "train": [
+      170235,
+      342
+    ],
+    "val": [
+      56745,
+      57
+    ],
+    "test": [
+      56746,
+      74
+    ]
+  },
+  "review_cost_assumption": 5.0,
+  "best_params": {
+    "LightGBM": {
+      "num_leaves": 31,
+      "learning_rate": 0.03,
+      "scale_pos_weight": 1.0
+    },
+    "LogisticRegression": {
+      "C": 1.0
+    },
+    "PCA-reconstruction": {
+      "n_components": 20
+    }
+  },
+  "test": {
+    "IsolationForest": {
+      "pr_auc": 0.038543736392969444,
+      "roc_auc": 0.9510888641323423,
+      "recall@0.1%": 0.0,
+      "recall@0.5%": 0.17567567567567569,
+      "precision@0.5%": 0.045774647887323945,
+      "recall@precision>=0.8": 0.0,
+      "pr_auc_ci95": [
+        0.027331472820607883,
+        0.055295009893816
+      ],
+      "cost_threshold_from_validation": 0.5437842312457659,
+      "flagged": 944,
+      "frauds_caught": 43,
+      "net_savings": -413.3099999999995
+    },
+    "PCA-reconstruction": {
+      "pr_auc": 0.1539975616094068,
+      "roc_auc": 0.9556347001999176,
+      "recall@0.1%": 0.17567567567567569,
+      "recall@0.5%": 0.581081081081081,
+      "precision@0.5%": 0.15140845070422534,
+      "recall@precision>=0.8": 0.0,
+      "pr_auc_ci95": [
+        0.10674200687829029,
+        0.2191659147298945
+      ],
+      "cost_threshold_from_validation": 101.14168057149803,
+      "flagged": 305,
+      "frauds_caught": 46,
+      "net_savings": 2182.8800000000006
+    },
+    "LogisticRegression": {
+      "pr_auc": 0.756811001499142,
+      "roc_auc": 0.9854289548583027,
+      "recall@0.1%": 0.7027027027027027,
+      "recall@0.5%": 0.8513513513513513,
+      "precision@0.5%": 0.22183098591549297,
+      "recall@precision>=0.8": 0.7297297297297297,
+      "pr_auc_ci95": [
+        0.6534296903203585,
+        0.863196706818611
+      ],
+      "cost_threshold_from_validation": 0.9999957505943378,
+      "flagged": 54,
+      "frauds_caught": 51,
+      "net_savings": 4451.990000000001
+    },
+    "LightGBM": {
+      "pr_auc": 0.803402428115761,
+      "roc_auc": 0.986002668747234,
+      "recall@0.1%": 0.7162162162162162,
+      "recall@0.5%": 0.8243243243243243,
+      "precision@0.5%": 0.2147887323943662,
+      "recall@precision>=0.8": 0.7567567567567568,
+      "pr_auc_ci95": [
+        0.7146479565927752,
+        0.8837768456180634
+      ],
+      "cost_threshold_from_validation": 0.37863238261458987,
+      "flagged": 58,
+      "frauds_caught": 54,
+      "net_savings": 4511.64
+    }
+  },
+  "lightgbm_minus_logistic_pr_auc": {
+    "pr_auc_diff": 0.04659142661661897,
+    "ci95": [
+      -0.013437726171455467,
+      0.1106163275299752
+    ]
+  },
+  "test_fraud_amount_total": 7727.67,
+  "test_oracle_net_savings": 7357.67,
+  "split_comparison_lightgbm_pr_auc": {
+    "random_80_20_split": 0.8764778819233098,
+    "chronological_80_20_split": 0.803402428115761
+  },
+  "seconds": 183.8
+}
